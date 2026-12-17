@@ -85,13 +85,14 @@ export async function installRemoteDesktopRuntime(
     listArchiveEntries(archive);
     await mkdir(extracted, { recursive: true });
     execFileSync("tar", ["-xzf", archive, "-C", extracted, "--no-same-owner"], { stdio: "inherit" });
+    execFileSync("chmod", ["-R", "u+rwX", extracted], { stdio: "inherit" });
     const extractedRuntime = join(extracted, "remote-desktop-runtime");
     await rejectNonRegularFiles(extractedRuntime);
     await verifyRuntimeTree(extractedRuntime, target, lock);
     await installRuntimeTree(extractedRuntime, outputRoot, target);
     await verifyRuntimeTree(outputRoot, target, lock);
   } finally {
-    await rm(temporaryRoot, { recursive: true, force: true });
+    await rm(temporaryRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }).catch(() => {});
   }
   logger.info(`Installed the pinned ${target} remote desktop runtime.`);
   return "installed";

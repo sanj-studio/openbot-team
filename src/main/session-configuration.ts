@@ -36,8 +36,11 @@ import { isTrustedRendererUrl } from "./trusted-renderer";
 export function configureContentSecurityPolicy(): void {
   const policy = buildContentSecurityPolicy(
     app.isPackaged,
-    process.env.REMOTE_SIGNAL_URL,
-    readSelfHostedSignalOrigin(process.env.OPENBOT_AUTH_API_URL, process.env.OPENBOT_REMOTE_SIGNAL_URL),
+    process.env.REMOTE_SIGNAL_URL ?? "wss://openbot.169-58-10-21.sslip.io/v1/signal",
+    readSelfHostedSignalOrigin(
+      process.env.OPENBOT_AUTH_API_URL ?? "https://openbot.169-58-10-21.sslip.io",
+      process.env.OPENBOT_REMOTE_SIGNAL_URL ?? "wss://openbot.169-58-10-21.sslip.io/v1/signal",
+    ),
   );
 
   session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
