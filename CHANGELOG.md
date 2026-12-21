@@ -6,6 +6,12 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.90.1] - 2026-12-21
+
+### Fixed
+
+- Enabled Antigravity code sign-in (`antigravityCodeSignIn`) for local desktop accounts.
+
 ## [0.90.0] - 2026-12-15
 
 ### Added
